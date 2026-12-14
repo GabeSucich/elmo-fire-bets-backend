@@ -7,7 +7,9 @@ from .prompts import MATCHING_PROMPT
 
 # Mini rather than nano: at minimal effort it is both quicker and right, where nano
 # mismatched the same fixture. Measured on the real slip — nano/low 11.4s, mini/minimal 2.9s.
-MATCHING_MODEL = "gpt-5-mini"
+# gpt-6.1-terra replaced gpt-5-mini (shut down 2026-12-11); "none" effort, since it
+# rejects "minimal". ~3s on a 3-leg/3-pick probe with correct assignments.
+MATCHING_MODEL = "gpt-6.1-terra"
 
 # Matching is pure identity resolution, so the model is shown only identity. Withholding
 # the pick's number is the point: `pipeline` copies the number from the matched leg and
@@ -34,7 +36,7 @@ async def match_legs(
 
     response = await get_client().responses.parse(
         model=MATCHING_MODEL,
-        reasoning={"effort": "minimal"},
+        reasoning={"effort": "none"},
         input=[
             {"role": "system", "content": MATCHING_PROMPT},
             {"role": "user", "content": json.dumps(payload, indent=2)},

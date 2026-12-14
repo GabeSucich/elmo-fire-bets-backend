@@ -5,9 +5,11 @@ from .correction_analysis.client import get_client
 logger = logging.getLogger(__name__)
 
 # Deliberately small and non-reasoning: this runs inside the submit request, where the
-# person is waiting, and titling one sentence needs nothing more. Measured at roughly
-# 1.5-2.5s, which is why the timeout below is a real cap rather than a safety net.
-TITLE_MODEL = "gpt-4o-mini"
+# person is waiting, and titling one sentence needs nothing more. gpt-6-luna replaced
+# gpt-4o-mini (shut down 2027-01-14). It reasons at medium by default, which would spend
+# the 32-token budget below before writing anything, so effort is pinned to "none".
+TITLE_MODEL = "gpt-6-luna"
+TITLE_REASONING_EFFORT = "none"
 
 # A title is a handful of words; letting it generate more only costs latency.
 TITLE_MAX_OUTPUT_TOKENS = 32
@@ -107,6 +109,7 @@ async def generate_title(comment: str) -> str:
     try:
         response = await get_client().responses.create(
             model=TITLE_MODEL,
+            reasoning={"effort": TITLE_REASONING_EFFORT},
             max_output_tokens=TITLE_MAX_OUTPUT_TOKENS,
             timeout=TITLE_TIMEOUT_SECONDS,
             input=[

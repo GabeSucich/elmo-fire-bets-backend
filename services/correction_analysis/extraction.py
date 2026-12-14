@@ -4,7 +4,10 @@ from .client import CorrectionAnalysisError, get_client
 from .models import ExtractionResult
 from .prompts import EXTRACTION_PROMPT
 
-EXTRACTION_MODEL = "gpt-5-mini"
+# gpt-5-mini was shut down 2026-12-11; gpt-6.1-terra is OpenAI's listed replacement.
+# It does not accept effort "minimal" — "none" is the nearest equivalent and passes the
+# live fixtures (check_correction_analysis.py --live).
+EXTRACTION_MODEL = "gpt-6.1-terra"
 
 # The slips are large, clean text rather than hard OCR, but `2+` -> Over 1.5 and the
 # bet-type vocabulary mapping are reasoning-shaped enough to warrant mini over nano —
@@ -38,7 +41,7 @@ async def extract_legs(images: list[str]) -> ExtractionResult:
     """
     response = await get_client().responses.parse(
         model=EXTRACTION_MODEL,
-        reasoning={"effort": "minimal"},
+        reasoning={"effort": "none"},
         input=[
             {
                 "role": "user",
