@@ -12,7 +12,10 @@ from .prompts import MULTI_GAME_SLATES, PARLAY_PROMPT, PICK_PROMPT
 
 # Not mini: at low effort it kept miscounting the one-in-three bar, raising winning records
 # over their BOZOs and leaking banned stock words, however the prompt put it.
-ASSESSMENT_MODEL = "gpt-5.6-luna"
+# gpt-6-luna over gpt-5.6-luna: on 34 season-1 cards x 2 runs it raised nothing below the
+# bar where 5.6 twice did (9/24 home split; a loss streak mixing overs and unders), agreed
+# with itself run to run more often (32/34 vs 27/34), and costs ~60% less.
+ASSESSMENT_MODEL = "gpt-6-luna"
 REASONING_EFFORT = "medium"
 
 
