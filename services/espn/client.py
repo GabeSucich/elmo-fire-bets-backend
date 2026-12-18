@@ -64,16 +64,17 @@ def _parse_instant(value: str | None) -> datetime.datetime | None:
         return None
 
 GAMELOG_URL = "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{athlete_id}/gamelog"
-SCHEDULE_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team}/schedule"
+SCHEDULE_URL = "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team}/schedule"
 SEARCH_URL = "https://site.web.api.espn.com/apis/common/v3/search"
-SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
-SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary"
+SCOREBOARD_URL = "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+SUMMARY_URL = "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary"
 ATHLETE_URL = "https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{athlete_id}"
 
 TIMEOUT_SECONDS = 20
-# Deliberately no User-Agent override. site.api.espn.com answers 403 to a browser-looking
-# agent while accepting the default one requests sends, and site.web.api.espn.com accepts
-# either — so the "helpful" Mozilla string breaks exactly one of the two hosts.
+# Every URL is on site.web.api.espn.com. site.api.espn.com serves the same scoreboard,
+# summary and schedule, but answers 403 to requests from Railway (seen 2026-12-17 on the
+# scoreboard, while the same request from a home connection got 200) and 403 to a
+# browser-looking User-Agent anywhere. Deliberately no User-Agent override either way.
 
 
 def fetch_gamelog(athlete_id: str, season: int) -> Gamelog | None:
